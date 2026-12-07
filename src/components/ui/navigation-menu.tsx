@@ -59,7 +59,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-9 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm text-white font-medium hover:bg-accent/20 hover:text-white focus:bg-accent/20 focus:text-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent/20 data-[state=open]:text-white data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/20 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1",
+  "group inline-flex h-9 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm text-white font-medium hover:bg-accent/20 hover:text-white focus:bg-accent/20 focus:text-white disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent/20 data-[state=open]:text-white data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/20 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 dark:hover:bg-white/15 dark:focus:bg-white/15 dark:data-[state=open]:bg-white/15 dark:data-[state=open]:hover:bg-white/15 dark:data-[state=open]:focus:bg-white/15",
 );
 
 function NavigationMenuTrigger({
@@ -112,7 +112,7 @@ function NavigationMenuViewport({
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
-          "origin-top-center bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-xs border shadow md:w-[var(--radix-navigation-menu-viewport-width)]",
+          "origin-top-center bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-xs border shadow dark:shadow-lg dark:shadow-black/50 md:w-[var(--radix-navigation-menu-viewport-width)]",
           className,
         )}
         {...props}

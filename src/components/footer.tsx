@@ -9,7 +9,7 @@ export async function Footer() {
   const content = await getSiteContent();
 
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-black text-white dark:border-t dark:border-border">
       <div className="section py-12 md:py-16 flex flex-col gap-16">
         {/*Subscribe to our newsletter*/}
         {/* <div className="mx-auto w-full max-w-xl flex flex-col gap-6">

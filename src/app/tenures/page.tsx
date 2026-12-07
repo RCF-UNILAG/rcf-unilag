@@ -47,7 +47,7 @@ export default async function ArchivePage() {
   }));
 
   return (
-    <div className="min-h-screen bg-white pt-16">
+    <div className="min-h-screen bg-background pt-16">
       <div className="section pb-1 md:pb-6 flex flex-col gap-2">
         <h1 className="font-display font-bold text-4xl md:text-5xl max-w-5xl uppercase text-balance">
           A timeline of every season

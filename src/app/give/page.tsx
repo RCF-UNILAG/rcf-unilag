@@ -29,7 +29,7 @@ function AccountCard({
   icon?: React.ReactNode;
 }) {
   return (
-    <div className="group flex flex-col w-full gap-6 px-6 py-4 bg-white border border-border rounded-xl shadow-xs transition-all duration-200">
+    <div className="group flex flex-col w-full gap-6 px-6 py-4 bg-card border border-border rounded-xl shadow-xs transition-all duration-200">
       <div className="flex items-center gap-2">
         {icon && icon}
         <span className="font-medium text-sm">{label}</span>
@@ -52,7 +52,7 @@ export default async function Page() {
   // For now we only have one project — the 1k from 1k initiative.
   const initiative = projects[0];
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <PageHero>
         <PageHeroContent align="center" maxWidth="lg">
           <PageHeroHeading size="sm" className="font-bold">Be part of what God is doing RCF UNILAG</PageHeroHeading>
@@ -90,7 +90,7 @@ export default async function Page() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:items-stretch">
-              <div className="flex flex-col gap-2 px-5 py-4 rounded-xl border border-border bg-white shadow-xs">
+              <div className="flex flex-col gap-2 px-5 py-4 rounded-xl border border-border bg-card shadow-xs">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
                   Account Number
                 </p>
@@ -102,7 +102,7 @@ export default async function Page() {
                   United Bank for Africa (UBA)
                 </p>
               </div>
-              <div className="flex flex-col gap-2 px-5 py-4 rounded-xl border border-border bg-white shadow-xs">
+              <div className="flex flex-col gap-2 px-5 py-4 rounded-xl border border-border bg-card shadow-xs">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium">
                   Transfer Description
                 </p>

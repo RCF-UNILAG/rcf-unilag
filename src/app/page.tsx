@@ -22,21 +22,24 @@ export default async function Home() {
       <WeAreRCFSection content={content} />
 
       {/* Latest Sermons Section */}
-      <section className="bg-[#FAF2F6]">
-        <div className="section text-center flex flex-col gap-9">
-          <div className="space-y-1">
-            <h2 className="text-6xl font-bold font-display">Join us this Sunday</h2>
-            <p className="">
-              Join us by 8 AM, either in person or online. We'd love to see you!
-            </p>
-          </div>
-          <div className="flex flex-col gap-2 md:flex-row items-center gap-4 justify-center">
-            <Link href={content.link_become_a_member || "/ql/become-a-member"} target="_blank">
-              <Button size="lg" variant="black">Attend In Person</Button>
-            </Link>
-            <Link href={content.link_youtube_live || "https://www.youtube.com/@rcfunilagtv"} target="_blank">
-              <Button size="lg" variant="white">Join Online</Button>
-            </Link>
+      <section className="bg-muted">
+        {/* "Join us this Sunday" banner: full-width banner surface, distinct from the muted section */}
+        <div className="bg-banner text-banner-foreground">
+          <div className="section text-center flex flex-col gap-9">
+            <div className="space-y-1">
+              <h2 className="text-6xl font-bold font-display">Join us this Sunday</h2>
+              <p className="">
+                Join us by 8 AM, either in person or online. We'd love to see you!
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 md:flex-row items-center gap-4 justify-center">
+              <Link href={content.link_become_a_member || "/ql/become-a-member"} target="_blank">
+                <Button size="lg" variant="black">Attend In Person</Button>
+              </Link>
+              <Link href={content.link_youtube_live || "https://www.youtube.com/@rcfunilagtv"} target="_blank">
+                <Button size="lg" variant="white">Join Online</Button>
+              </Link>
+            </div>
           </div>
         </div>
         <div className="h-[480px] relative w-full">
@@ -100,7 +103,7 @@ export function Hero({ content }: { content: SiteContent }) {
           <div className="flex flex-col gap-2 items-center-safe">
             <h1 className="relative text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-display tracking-tighter flex flex-col md:block">
               RCF,{" "}
-              <span className="bg-linear-to-r from-[#E71A57] to-[#9342AB] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-brand-rose to-secondary bg-clip-text text-transparent">
                 One Family
               </span>
               <Image

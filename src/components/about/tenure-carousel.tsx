@@ -51,7 +51,7 @@ export function TenureCarousel({ slides }: TenureCarouselProps) {
               {slide.type === "badged-image" && (
                 <div className="relative aspect-[3/4] w-full bg-muted/10 rounded-sm overflow-hidden">
                   {/* Role badge */}
-                  <div className="absolute top-4 left-4 z-10 bg-secondary text-secondary-foreground text-xs font-semibold uppercase tracking-widest px-3 py-1.5">
+                  <div className="absolute top-4 left-4 z-10 bg-secondary-fill text-secondary-foreground text-xs font-semibold uppercase tracking-widest px-3 py-1.5">
                     {slide.role ?? "President"}
                   </div>
 
