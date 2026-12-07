@@ -11,9 +11,9 @@ const pageHeroVariants = cva(
     variants: {
       /** Visual style of the banner */
       variant: {
-        default: "bg-muted",
-        primary: "bg-primary text-primary-foreground border-primary/20",
-        secondary: "bg-secondary text-secondary-foreground border-secondary/20",
+        default: "bg-muted dark:border-b dark:border-border",
+        primary: "bg-primary-fill text-primary-foreground border-primary/20",
+        secondary: "bg-secondary-fill text-secondary-foreground border-secondary/20",
         transparent: "bg-transparent",
       },
       /** Vertical padding preset */
@@ -182,11 +182,11 @@ const PageHeroClassic = React.forwardRef<HTMLDivElement, PageHeroSimpleProps>(
       <PageHeroContent align={align} maxWidth={maxWidth}>
         <PageHeroHeading 
         size={headingSize}
-        className="bg-linear-to-r from-[#E71A57] to-[#9342AB] bg-clip-text text-transparent">
+        className="bg-linear-to-r from-brand-rose to-secondary bg-clip-text text-transparent">
           {heading}
         </PageHeroHeading>
         {description && (
-          <PageHeroDescription className="text-black">{description}</PageHeroDescription>
+          <PageHeroDescription className="text-black dark:text-foreground">{description}</PageHeroDescription>
         )}
         {actions && <div className="mt-8">{actions}</div>}
       </PageHeroContent>

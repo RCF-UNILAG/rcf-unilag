@@ -107,8 +107,8 @@ export function RadialRingProgress({
         >
           <defs>
             <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="oklch(0.57 0.21 358)" />
-              <stop offset="100%" stopColor="oklch(0.53 0.18 319.29)" />
+              <stop offset="0%" style={{ stopColor: "var(--primary)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--secondary)" }} />
             </linearGradient>
             <filter id="ring-glow">
               <feGaussianBlur stdDeviation="3" result="blur" />
@@ -206,7 +206,7 @@ export function LiquidFillProgress({
           style={{
             height: fillHeightPct,
             background:
-              "linear-gradient(180deg, oklch(0.57 0.21 358 / 0.85) 0%, oklch(0.53 0.18 319.29) 100%)",
+              "linear-gradient(180deg, color-mix(in oklch, var(--primary) 85%, transparent) 0%, var(--secondary) 100%)",
           }}
         >
           {/* Wave */}
@@ -218,7 +218,7 @@ export function LiquidFillProgress({
             <svg viewBox="0 0 400 32" className="w-full h-full" preserveAspectRatio="none">
               <path
                 d="M0,16 C50,4 100,28 150,16 C200,4 250,28 300,16 C350,4 400,28 400,16 L400,32 L0,32 Z"
-                fill="oklch(0.57 0.21 358 / 0.85)"
+                className="fill-primary/85"
               />
             </svg>
           </motion.div>
@@ -265,8 +265,8 @@ export function DotGridProgress({
               className="rounded-full aspect-square"
               style={{
                 backgroundColor: filled
-                  ? "oklch(0.57 0.21 358)"
-                  : "oklch(0.9685 0.01 345.41)",
+                  ? "var(--primary)"
+                  : "var(--muted)",
                 minWidth: 5,
                 minHeight: 5,
               }}
@@ -329,7 +329,7 @@ export function SonarProgress({
               width: "100%",
               height: "100%",
               background:
-                "conic-gradient(from 0deg, transparent 270deg, oklch(0.57 0.21 358 / 0.35) 360deg)",
+                "conic-gradient(from 0deg, transparent 270deg, color-mix(in oklch, var(--primary) 35%, transparent) 360deg)",
             }}
           />
         </motion.div>
@@ -348,7 +348,7 @@ export function SonarProgress({
               cy={140}
               r={r}
               fill="none"
-              stroke="oklch(0.57 0.21 358)"
+              className="stroke-primary"
               strokeWidth={2}
               strokeDasharray={circ}
               initial={{ strokeDashoffset: circ }}
@@ -368,7 +368,7 @@ export function SonarProgress({
           style={{
             width: 8,
             height: 8,
-            background: "oklch(0.57 0.21 358)",
+            background: "var(--primary)",
             top: `calc(50% - ${(ring * 260) / 2}px - 4px)`,
             left: "calc(50% - 4px)",
           }}

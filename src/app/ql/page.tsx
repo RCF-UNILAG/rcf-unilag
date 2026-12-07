@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <PageHero variant={"transparent"}>
         <PageHeroContent>
           <PageHeroHeading className="flex flex-col text-center">
             <span className="text-6xl font-display font-bold tracking-tighter">
               THIS IS
             </span>
-            <span className="text-6xl font-display font-bold tracking-tighter bg-linear-to-r from-[#E71A57] to-[#9342AB] bg-clip-text text-transparent">
+            <span className="text-6xl font-display font-bold tracking-tighter bg-linear-to-r from-brand-rose to-secondary bg-clip-text text-transparent">
               RCF UNILAG
             </span>
           </PageHeroHeading>

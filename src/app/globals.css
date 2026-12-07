@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* `dark:` utilities follow the system setting (prefers-color-scheme), matching the variables below. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
     --color-background: var(--background);
@@ -38,6 +39,11 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
+    --color-brand-rose: var(--brand-rose);
+    --color-primary-fill: var(--primary-fill);
+    --color-secondary-fill: var(--secondary-fill);
+    --color-banner: var(--banner);
+    --color-banner-foreground: var(--banner-foreground);
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
     --radius-lg: var(--radius);
@@ -56,8 +62,16 @@
     --primary-foreground: oklch(0.984 0.003 247.858);
     --secondary: oklch(0.53 0.18 319.29);
     --secondary-foreground: oklch(0.984 0.003 247.858);
+    /* Solid brand fills that carry white text (buttons, badges, pills) */
+    --primary-fill: oklch(0.57 0.21 358);
+    --secondary-fill: oklch(0.53 0.18 319.29);
+    /* Brand gradient start (headings: from-brand-rose to-secondary) */
+    --brand-rose: #E71A57;
     --muted: oklch(0.9685 0.01 345.41);
     --muted-foreground: oklch(0.554 0.046 257.417);
+    /* Feature banner surface: /sermons header, home "Join us this Sunday" (deeper lavender-pink than muted) */
+    --banner: #EAD9EE;
+    --banner-foreground: oklch(0.129 0.042 264.695);
     --accent: oklch(0.968 0.007 247.896);
     --accent-foreground: oklch(0.208 0.042 265.755);
     --destructive: oklch(0.577 0.245 27.325);
@@ -79,41 +93,66 @@
     --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
-.dark {
-    --background: oklch(0.129 0.042 264.695);
-    --foreground: oklch(0.984 0.003 247.858);
-    --card: oklch(0.208 0.042 265.755);
-    --card-foreground: oklch(0.984 0.003 247.858);
-    --popover: oklch(0.208 0.042 265.755);
-    --popover-foreground: oklch(0.984 0.003 247.858);
-    --primary: oklch(0.929 0.013 255.508);
-    --primary-foreground: oklch(0.208 0.042 265.755);
-    --secondary: oklch(0.279 0.041 260.031);
-    --secondary-foreground: oklch(0.984 0.003 247.858);
-    --muted: oklch(0.279 0.041 260.031);
-    --muted-foreground: oklch(0.704 0.04 256.788);
-    --accent: oklch(0.279 0.041 260.031);
-    --accent-foreground: oklch(0.984 0.003 247.858);
+/* Dark theme: applied automatically from the OS/browser setting. No class or JS toggle.
+   One plum undertone (hue ~345). Surfaces step up in lightness for depth:
+   nav/footer black < page < muted band < banner < card < popover < hover accent. */
+@media (prefers-color-scheme: dark) {
+:root {
+    --background: oklch(0.145 0.016 345);
+    --foreground: oklch(0.955 0.01 345);
+    /* Elevated surfaces: card 1.32:1 above the page, 1.20:1 above muted bands */
+    --card: oklch(0.275 0.026 345);
+    --card-foreground: oklch(0.955 0.01 345);
+    --popover: oklch(0.295 0.028 345);
+    --popover-foreground: oklch(0.955 0.01 345);
+    /* Brighter brand tones for text, swiggles, rings and tints.
+       AA (>=4.5:1) on every surface up to popover: primary 4.6–6.5, secondary 5.0–7.0 */
+    --primary: oklch(0.69 0.18 358);
+    --primary-foreground: oklch(0.985 0.005 345);
+    --secondary: oklch(0.7 0.14 319);
+    --secondary-foreground: oklch(0.985 0.005 345);
+    /* Exact light-mode brand fills: white text stays AA (4.8 / 5.6) */
+    --primary-fill: oklch(0.57 0.21 358);
+    --secondary-fill: oklch(0.53 0.18 319.29);
+    --muted: oklch(0.205 0.03 345);
+    --muted-foreground: oklch(0.74 0.028 340);
+    /* Lavender-plum banner (same hue as light #EAD9EE), raised above page and muted bands */
+    --banner: oklch(0.25 0.05 322);
+    --banner-foreground: oklch(0.955 0.01 345);
+    --accent: oklch(0.34 0.035 345);
+    --accent-foreground: oklch(0.955 0.01 345);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.551 0.027 264.364);
+    --border: oklch(0.92 0.03 345 / 16%);
+    --input: oklch(0.92 0.03 345 / 22%);
+    --ring: oklch(0.6 0.15 358);
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);
     --chart-4: oklch(0.627 0.265 303.9);
     --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.208 0.042 265.755);
-    --sidebar-foreground: oklch(0.984 0.003 247.858);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-    --sidebar-accent: oklch(0.279 0.041 260.031);
-    --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.551 0.027 264.364);
+    --sidebar: oklch(0.275 0.026 345);
+    --sidebar-foreground: oklch(0.955 0.01 345);
+    --sidebar-primary: oklch(0.57 0.21 358);
+    --sidebar-primary-foreground: oklch(0.985 0.005 345);
+    --sidebar-accent: oklch(0.34 0.035 345);
+    --sidebar-accent-foreground: oklch(0.955 0.01 345);
+    --sidebar-border: oklch(0.92 0.03 345 / 16%);
+    --sidebar-ring: oklch(0.6 0.15 358);
+}
+
+/* Inverse bands (bg-foreground + text-background sections) become a rich plum stripe
+   in dark mode instead of flipping to a light panel. No effect in light mode. */
+.inverse-band {
+    --foreground: oklch(0.16 0.045 345);
+    --background: oklch(0.955 0.01 345);
+}
 }
 
 @layer base {
+    :root {
+        color-scheme: light dark;
+    }
+
     * {
         @apply border-border outline-ring/50;
     }

@@ -21,7 +21,7 @@ export function SermonCard({ sermon }: SermonCardProps) {
   // console.log(formattedDate)
 
   return (
-    <article className="flex flex-col rounded-2xl overflow-clip bg-white shadow-sm">
+    <article className="flex flex-col rounded-2xl overflow-clip bg-card shadow-sm dark:ring-1 dark:ring-border">
       <div className="relative">
         <div className="relative overflow-clip aspect-video bg-black">
           <SermonThumbnail
@@ -60,6 +60,7 @@ export function SermonCard({ sermon }: SermonCardProps) {
             <Image
               src="/icons/calendar.svg"
               alt="calendar-icon"
+              className="dark:invert"
               width={12}
               height={12}
             />
@@ -69,6 +70,7 @@ export function SermonCard({ sermon }: SermonCardProps) {
             <Image
               src="/icons/person.svg"
               alt="person-icon"
+              className="dark:invert"
               width={12}
               height={12}
             />

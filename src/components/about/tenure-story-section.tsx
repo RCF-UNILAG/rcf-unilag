@@ -21,7 +21,7 @@ export function TenureStorySection({ tenure, className }: TenureStorySectionProp
   const hasBody = blocks.length > 0;
 
   return (
-    <section className={cn("bg-foreground", className)}>
+    <section className={cn("inverse-band bg-foreground", className)}>
       <div className="section">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* ── Left column — copy ───────────────────────────────────────── */}

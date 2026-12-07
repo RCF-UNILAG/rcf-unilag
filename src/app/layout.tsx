@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import "./globals.css";
 import { Footer } from "../components/footer";
@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   title: "RCF UNILAG | The Chosen Generation",
   description:
     "We are RCF UNILAG, the campus fellowship of Christ the Redeemer's Ministry (RCCG). We are unapologetically Christ-centred, we carry a mandate to illuminate our world, from this campus to the world. We are the Chosen Generation."
+};
+
+// Dark mode is pure CSS (prefers-color-scheme), so server and client markup are
+// identical and there is no hydration mismatch. This only emits
+// <meta name="color-scheme" content="light dark">.
+export const viewport: Viewport = {
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
 export function ScriptureBanner() {
   return (
-    <section className="bg-foreground relative overflow-hidden">
+    <section className="inverse-band bg-foreground relative overflow-hidden">
       {/* Decorative large opening quote */}
       <span
         className="absolute top-0 left-4 sm:left-10 select-none pointer-events-none font-display font-bold text-[20rem] leading-none text-background/5"

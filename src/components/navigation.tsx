@@ -111,6 +111,7 @@ export function Navigation() {
       }}
     >
       <div className="py-2 w-full max-w-7xl mx-auto flex items-center justify-between">
+        
         <Link href="/">
           <Image
             src="/logo.png"
@@ -121,6 +122,7 @@ export function Navigation() {
             className="rounded-full"
           />
         </Link>
+        
         {!isMobile && (
           <NavigationMenu viewport={isMobile}>
             <NavigationMenuList className="flex-wrap gap-4">
@@ -231,24 +233,26 @@ export function Navigation() {
                   <Link href="/ql">Quick links</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
-
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  asChild
-                  className={navigationMenuTriggerStyle()}
-                >
-                  <Link 
-                  href="/ql/join"
-                  className="h-full rounded-full! px-8 py-3 border-2 border-white">
-                    Join us
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-
             </NavigationMenuList>
           </NavigationMenu>
         )}
-        <NavigationDialog />
+        <div>
+          {/* <Button asChild size="lg" variant="outline">
+              <Link href="/ql">
+                Quick Links
+              </Link>
+            </Button> */}
+          <Button asChild size="lg" variant="outline"
+            className="hidden md:inline-block place-self-end"
+          >
+            <Link 
+            href="/ql/join"
+            className="h-full rounded-full! px-8 py-3 text-white border-2">
+              Join Us
+            </Link>
+          </Button>
+          <NavigationDialog />
+        </div>
       </div>
     </motion.div>
   );
@@ -325,6 +329,9 @@ function NavigationDialog() {
               </NavLink>
               <NavLink href="/ql" className={linkClassName} onClick={close}>
                 Links
+              </NavLink>
+              <NavLink href="/ql/join" className={linkClassName} onClick={close}>
+                Join Us
               </NavLink>
             </nav>
           </div>

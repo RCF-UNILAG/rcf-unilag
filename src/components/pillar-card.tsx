@@ -46,7 +46,7 @@ export function PillarCard({
       <div
         className={cn("relative flex md:min-h-[480px] items-center w-full z-1", imageLeft ? "md:justify-end" : "md:justify-start")}
       >
-        <div className={cn("w-full md:w-[calc(50%+4rem)] bg-card p-10 xl:p-12 flex flex-col gap-4 rounded-xl shadow-sm")}>
+        <div className={cn("w-full md:w-[calc(50%+4rem)] bg-card p-10 xl:p-12 flex flex-col gap-4 rounded-xl shadow-sm dark:ring-1 dark:ring-border")}>
           {eyebrow && (
             <p className="text-sm font-semibold">
               {eyebrow}
